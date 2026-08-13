@@ -1,7 +1,7 @@
 :root {
   --bg-1: #0b1020;
   --bg-2: #1d1b42;
-  --card: rgba(17, 24, 39, 0.7);
+  --card: rgba(15, 23, 42, 0.72);
   --card-border: rgba(255, 255, 255, 0.14);
   --text: #f4f7ff;
   --muted: #a5b4cf;
@@ -10,6 +10,32 @@
   --accent: #ff7e5f;
   --success: #2dd4bf;
   --shadow: rgba(15, 23, 42, 0.4);
+  --panel-bg: rgba(255, 255, 255, 0.04);
+  --field-bg: rgba(255, 255, 255, 0.04);
+  --field-border: rgba(255, 255, 255, 0.12);
+  --key-bg: rgba(255, 255, 255, 0.06);
+  --key-operator: rgba(124, 58, 237, 0.18);
+  --toggle-bg: rgba(255, 255, 255, 0.08);
+}
+
+body.theme-light {
+  --bg-1: #edf6ff;
+  --bg-2: #dfe9ff;
+  --card: rgba(255, 255, 255, 0.8);
+  --card-border: rgba(123, 136, 180, 0.18);
+  --text: #162033;
+  --muted: #4d5d7b;
+  --primary: #5b4bdb;
+  --primary-2: #2ab7ff;
+  --accent: #ff7e5f;
+  --success: #0f9c88;
+  --shadow: rgba(122, 139, 196, 0.18);
+  --panel-bg: rgba(17, 24, 39, 0.03);
+  --field-bg: rgba(255, 255, 255, 0.86);
+  --field-border: rgba(99, 125, 181, 0.18);
+  --key-bg: rgba(18, 32, 62, 0.05);
+  --key-operator: rgba(91, 75, 219, 0.12);
+  --toggle-bg: rgba(17, 24, 39, 0.04);
 }
 
 * {
@@ -22,6 +48,7 @@ body {
   font-family: 'Poppins', sans-serif;
   background: linear-gradient(135deg, var(--bg-1), var(--bg-2) 52%, #2a1a52);
   color: var(--text);
+  transition: background 0.25s ease, color 0.25s ease;
 }
 
 button,
@@ -73,8 +100,8 @@ select {
 
 .app-card {
   position: relative;
-  width: min(760px, 100%);
-  background: rgba(15, 23, 42, 0.72);
+  width: min(820px, 100%);
+  background: var(--card);
   border: 1px solid var(--card-border);
   border-radius: 28px;
   box-shadow: 0 28px 80px var(--shadow);
@@ -89,6 +116,12 @@ select {
   align-items: center;
   gap: 16px;
   margin-bottom: 18px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .eyebrow {
@@ -115,6 +148,45 @@ h1 {
   border: 1px solid rgba(45, 212, 191, 0.4);
   color: var(--success);
   font-weight: 600;
+}
+
+.hero-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.hero-stat {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hero-stat span {
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+}
+
+.hero-stat strong {
+  font-size: 1.15rem;
+}
+
+.theme-toggle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--toggle-bg);
+  border: 1px solid var(--card-border);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 1.2rem;
 }
 
 .tab-row {
@@ -160,7 +232,7 @@ h1 {
   display: flex;
   align-items: center;
   gap: 10px;
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--panel-bg);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 16px;
   padding: 14px 14px;
@@ -203,6 +275,28 @@ h1 {
   display: block;
 }
 
+.field-switcher {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.mini-btn {
+  border: 1px solid var(--field-border);
+  background: var(--field-bg);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.mini-btn.active {
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  border-color: transparent;
+  color: white;
+}
+
 label {
   display: block;
   color: var(--muted);
@@ -216,8 +310,8 @@ select {
   margin-top: 8px;
   padding: 14px 16px;
   border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--field-border);
+  background: var(--field-bg);
   color: var(--text);
   outline: none;
 }
@@ -264,16 +358,45 @@ button:hover {
   transform: translateY(-2px);
 }
 
+.calculator-pad {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 10px 0 6px;
+}
+
+.calc-key {
+  min-height: 52px;
+  border: 1px solid var(--field-border);
+  background: var(--key-bg);
+  color: var(--text);
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.calc-key.operator {
+  background: var(--key-operator);
+}
+
+.calc-key.accent {
+  background: linear-gradient(135deg, var(--accent), #ff9c62);
+  color: white;
+}
+
 .permission-box,
 .summary-card,
-.result-box {
+.result-box,
+.finance-card {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 18px;
   padding: 20px 18px;
 }
 
-.permission-box h3 {
+.permission-box h3,
+.finance-card h3 {
   margin: 0 0 8px;
 }
 
@@ -330,6 +453,30 @@ button:hover {
   color: var(--muted);
 }
 
+.finance-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.finance-card {
+  min-height: 100%;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.finance-result {
+  margin-top: 18px;
+  background: rgba(45, 212, 191, 0.08);
+  border: 1px solid rgba(45, 212, 191, 0.2);
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-weight: 700;
+  color: var(--success);
+}
+
 @media (max-width: 640px) {
   .app-card {
     padding: 20px 16px 26px;
@@ -340,7 +487,13 @@ button:hover {
     align-items: flex-start;
   }
 
-  .stepper {
+  .header-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .stepper,
+  .finance-grid {
     grid-template-columns: 1fr;
   }
 

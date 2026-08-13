@@ -1,30 +1,24 @@
 # Smart Daily Calculator
 
-A modern web-based calculator with two main features:
-
-- Arithmetic calculator for daily calculations
-- Live currency converter using current exchange rates
-- Multi-step confirmation flow for each action
-- Attractive responsive UI with glassmorphism styling
+A premium calculator web app with daily-use arithmetic, live currency conversion, and finance tools in one polished interface.
 
 ## Features
 
-- Addition, subtraction, multiplication, division, and percentage calculations
-- Currency conversion using the Frankfurter exchange rate API
-- Step-by-step permission form before processing
-- Responsive layout for desktop and mobile devices
-- Modern gradient design with a polished user interface
+- Arithmetic calculator with +, -, ×, ÷, and %
+- Live currency converter using the Frankfurter exchange rate API
+- GST calculator
+- EMI calculator
+- Multi-step confirmation and permission flow
+- Responsive, modern UI with light/dark theme support
 
-## Project structure
+## Project Structure
 
-- `index.html` – main page layout
-- `style.css` – styling and responsive design
-- `script.js` – calculator and currency logic
+- `index.html` – main app layout
+- `style.css` – premium visual styling
+- `script.js` – app logic and calculations
 - `claculator.js` – Node-based console version
 
-## Run locally
-
-Open the project folder in a terminal and start a local server:
+## Run Locally
 
 ```bash
 python -m http.server 8000
@@ -38,4 +32,4 @@ http://localhost:8000
 
 ## Notes
 
-The currency converter uses live exchange rates from Frankfurter, so values update based on the latest available market data.
+The currency conversion uses live market rates, so values may change over time depending on the current exchange rate feed.

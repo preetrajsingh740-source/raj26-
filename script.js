@@ -1,11 +1,11 @@
 const tabs = document.querySelectorAll('.tab-button');
 const panels = document.querySelectorAll('.tab-panel');
-const steps = document.querySelectorAll('.step');
 
 const state = {
   tab: 'calculator',
   calcStep: 1,
   currencyStep: 1,
+  activeCalculatorField: 'num1',
 };
 
 function setTab(tabName) {
@@ -21,8 +21,33 @@ function setTab(tabName) {
 
   const activeSteps = document.querySelectorAll(`#${tabName}-panel .step`);
   activeSteps.forEach((step, index) => {
-    step.classList.toggle('is-active', index === (tabName === 'calculator' ? state.calcStep - 1 : state.currencyStep - 1));
+    const isActive = index === (tabName === 'calculator' ? state.calcStep - 1 : tabName === 'currency' ? state.currencyStep - 1 : 0);
+    step.classList.toggle('is-active', isActive);
   });
+}
+
+function setActiveCalculatorField(fieldName) {
+  state.activeCalculatorField = fieldName;
+
+  document.querySelectorAll('.mini-btn[data-field]').forEach((button) => {
+    button.classList.toggle('active', button.dataset.field === fieldName);
+  });
+}
+
+function appendToActiveField(value) {
+  const field = document.getElementById(state.activeCalculatorField === 'num1' ? 'calc-num1' : 'calc-num2');
+  const current = field.value;
+
+  if (value === '.' && current.includes('.')) {
+    return;
+  }
+
+  field.value = current + value;
+}
+
+function clearActiveField() {
+  const field = document.getElementById(state.activeCalculatorField === 'num1' ? 'calc-num1' : 'calc-num2');
+  field.value = '';
 }
 
 function renderCalculatorSummary() {
@@ -41,7 +66,7 @@ function renderCalculatorSummary() {
     '-': '-',
     '*': '×',
     '/': '÷',
-    '%': '%'
+    '%': '%',
   };
 
   summary.textContent = `${num1} ${operatorLabel[operator]} ${num2}`;
@@ -59,17 +84,6 @@ function renderCurrencySummary() {
   }
 
   summary.textContent = `${amount} ${from} → ${to}`;
-}
-
-function getOperatorSymbol(operator) {
-  const symbols = {
-    '+': '+',
-    '-': '-',
-    '*': '×',
-    '/': '÷',
-    '%': '%',
-  };
-  return symbols[operator] || operator;
 }
 
 function calculateValue(num1, operator, num2) {
@@ -232,6 +246,71 @@ document.getElementById('currency-submit').addEventListener('click', async () =>
   }
 });
 
+document.getElementById('gst-form').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const amount = Number(document.getElementById('gst-amount').value);
+  const rate = Number(document.getElementById('gst-rate').value);
+
+  if (Number.isNaN(amount) || Number.isNaN(rate)) {
+    document.getElementById('gst-result').textContent = 'Please enter valid values.';
+    return;
+  }
+
+  const gstValue = amount * (rate / 100);
+  const total = amount + gstValue;
+  document.getElementById('gst-result').textContent = `GST: ₹${gstValue.toFixed(2)} | Total: ₹${total.toFixed(2)}`;
+});
+
+document.getElementById('emi-form').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const principal = Number(document.getElementById('loan-amount').value);
+  const annualRate = Number(document.getElementById('loan-rate').value);
+  const months = Number(document.getElementById('loan-months').value);
+
+  if (Number.isNaN(principal) || Number.isNaN(annualRate) || Number.isNaN(months)) {
+    document.getElementById('emi-result').textContent = 'Please enter valid loan details.';
+    return;
+  }
+
+  const monthlyRate = annualRate / 12 / 100;
+
+  if (monthlyRate === 0) {
+    const emi = principal / months;
+    document.getElementById('emi-result').textContent = `EMI: ₹${emi.toFixed(2)} | Total: ₹${(emi * months).toFixed(2)}`;
+    return;
+  }
+
+  const emi = (principal * monthlyRate * Math.pow(1 + monthlyRate, months)) / (Math.pow(1 + monthlyRate, months) - 1);
+  const total = emi * months;
+  document.getElementById('emi-result').textContent = `EMI: ₹${emi.toFixed(2)} | Total: ₹${total.toFixed(2)}`;
+});
+
+document.getElementById('theme-toggle').addEventListener('click', () => {
+  document.body.classList.toggle('theme-light');
+  const button = document.getElementById('theme-toggle');
+  button.textContent = document.body.classList.contains('theme-light') ? '☀️' : '🌙';
+});
+
+document.querySelectorAll('.mini-btn[data-field]').forEach((button) => {
+  button.addEventListener('click', () => setActiveCalculatorField(button.dataset.field));
+});
+
+document.querySelectorAll('.calc-key').forEach((button) => {
+  button.addEventListener('click', () => {
+    const value = button.dataset.value;
+    const action = button.dataset.action;
+
+    if (action === 'clear') {
+      clearActiveField();
+      return;
+    }
+
+    if (value) {
+      appendToActiveField(value);
+    }
+  });
+});
+
 tabs.forEach((tab) => {
   tab.addEventListener('click', () => setTab(tab.dataset.tab));
 });
@@ -240,3 +319,4 @@ attachNextButtons();
 renderCalculatorSummary();
 renderCurrencySummary();
 setTab('calculator');
+setActiveCalculatorField('num1');
