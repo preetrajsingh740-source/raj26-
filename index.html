@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Daily Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="background-orb orb-one"></div>
+      <div class="background-orb orb-two"></div>
+      <div class="background-orb orb-three"></div>
+
+      <main class="app-card">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Smart tools</p>
+            <h1>Daily Calculator</h1>
+          </div>
+          <div class="status-pill">Live rates</div>
+        </header>
+
+        <nav class="tab-row" aria-label="Calculator types">
+          <button class="tab-button active" data-tab="calculator">Calculator</button>
+          <button class="tab-button" data-tab="currency">Currency</button>
+        </nav>
+
+        <section class="tab-panel active" id="calculator-panel">
+          <div class="stepper" aria-label="Calculator steps">
+            <div class="step is-active"><span>1</span><small>Input</small></div>
+            <div class="step"><span>2</span><small>Permission</small></div>
+            <div class="step"><span>3</span><small>Result</small></div>
+          </div>
+
+          <form id="calculator-form" class="multi-step-form">
+            <div class="step-content active" data-step="1">
+              <label>
+                Value 1
+                <input type="number" id="calc-num1" placeholder="Enter first number" step="any" required />
+              </label>
+
+              <label>
+                Operation
+                <select id="calc-operator">
+                  <option value="+">Addition (+)</option>
+                  <option value="-">Subtraction (-)</option>
+                  <option value="*">Multiplication (×)</option>
+                  <option value="/">Division (÷)</option>
+                  <option value="%">Percentage (%)</option>
+                </select>
+              </label>
+
+              <label>
+                Value 2
+                <input type="number" id="calc-num2" placeholder="Enter second number" step="any" required />
+              </label>
+
+              <div class="actions">
+                <button type="button" class="primary" data-next="calculator">Next</button>
+              </div>
+            </div>
+
+            <div class="step-content" data-step="2">
+              <div class="permission-box">
+                <h3>Confirmation & permission</h3>
+                <p>Please verify the calculation details before continuing.</p>
+                <div class="summary-card" id="calc-summary"></div>
+
+                <label class="checkbox-row">
+                  <input type="checkbox" id="calc-confirm" />
+                  <span>I confirm the values are correct.</span>
+                </label>
+
+                <label class="checkbox-row">
+                  <input type="checkbox" id="calc-permission" />
+                  <span>I authorize this calculation to be processed.</span>
+                </label>
+              </div>
+
+              <div class="actions two-actions">
+                <button type="button" class="secondary" data-prev="calculator">Back</button>
+                <button type="button" class="primary" id="calc-submit">Calculate</button>
+              </div>
+            </div>
+
+            <div class="step-content" data-step="3">
+              <div class="result-box" id="calc-result-box">
+                <p class="result-label">Calculated result</p>
+                <h2 id="calc-result">0</h2>
+              </div>
+
+              <div class="actions two-actions">
+                <button type="button" class="secondary" data-prev="calculator">Edit</button>
+                <button type="button" class="primary" data-reset="calculator">New Calculation</button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <section class="tab-panel" id="currency-panel">
+          <div class="stepper" aria-label="Currency converter steps">
+            <div class="step is-active"><span>1</span><small>Amount</small></div>
+            <div class="step"><span>2</span><small>Permission</small></div>
+            <div class="step"><span>3</span><small>Result</small></div>
+          </div>
+
+          <form id="currency-form" class="multi-step-form">
+            <div class="step-content active" data-step="1">
+              <label>
+                Amount
+                <input type="number" id="currency-amount" placeholder="Enter amount" step="any" required />
+              </label>
+
+              <label>
+                From currency
+                <select id="currency-from">
+                  <option value="USD">USD - US Dollar</option>
+                  <option value="EUR">EUR - Euro</option>
+                  <option value="GBP">GBP - British Pound</option>
+                  <option value="JPY">JPY - Japanese Yen</option>
+                  <option value="AUD">AUD - Australian Dollar</option>
+                  <option value="CAD">CAD - Canadian Dollar</option>
+                  <option value="INR">INR - Indian Rupee</option>
+                  <option value="PKR">PKR - Pakistani Rupee</option>
+                  <option value="AED">AED - UAE Dirham</option>
+                  <option value="SAR">SAR - Saudi Riyal</option>
+                  <option value="CNY">CNY - Chinese Yuan</option>
+                  <option value="BDT">BDT - Bangladeshi Taka</option>
+                </select>
+              </label>
+
+              <label>
+                To currency
+                <select id="currency-to">
+                  <option value="INR">INR - Indian Rupee</option>
+                  <option value="USD">USD - US Dollar</option>
+                  <option value="EUR">EUR - Euro</option>
+                  <option value="GBP">GBP - British Pound</option>
+                  <option value="JPY">JPY - Japanese Yen</option>
+                  <option value="AUD">AUD - Australian Dollar</option>
+                  <option value="CAD">CAD - Canadian Dollar</option>
+                  <option value="PKR">PKR - Pakistani Rupee</option>
+                  <option value="AED">AED - UAE Dirham</option>
+                  <option value="SAR">SAR - Saudi Riyal</option>
+                  <option value="CNY">CNY - Chinese Yuan</option>
+                  <option value="BDT">BDT - Bangladeshi Taka</option>
+                </select>
+              </label>
+
+              <div class="actions">
+                <button type="button" class="primary" data-next="currency">Next</button>
+              </div>
+            </div>
+
+            <div class="step-content" data-step="2">
+              <div class="permission-box">
+                <h3>Permission for currency conversion</h3>
+                <p>Check the details and proceed with the latest available exchange rate.</p>
+                <div class="summary-card" id="currency-summary"></div>
+
+                <label class="checkbox-row">
+                  <input type="checkbox" id="currency-confirm" />
+                  <span>I have verified the amount and currencies.</span>
+                </label>
+
+                <label class="checkbox-row">
+                  <input type="checkbox" id="currency-permission" />
+                  <span>I give permission to convert using the latest live rate.</span>
+                </label>
+              </div>
+
+              <div class="actions two-actions">
+                <button type="button" class="secondary" data-prev="currency">Back</button>
+                <button type="button" class="primary" id="currency-submit">Convert</button>
+              </div>
+            </div>
+
+            <div class="step-content" data-step="3">
+              <div class="result-box currency-result" id="currency-result-box">
+                <p class="result-label">Converted amount</p>
+                <h2 id="currency-result">0</h2>
+                <small id="currency-rate-info"></small>
+              </div>
+
+              <div class="actions two-actions">
+                <button type="button" class="secondary" data-prev="currency">Edit</button>
+                <button type="button" class="primary" data-reset="currency">New Conversion</button>
+              </div>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

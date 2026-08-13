@@ -1,0 +1,357 @@
+:root {
+  --bg-1: #0b1020;
+  --bg-2: #1d1b42;
+  --card: rgba(17, 24, 39, 0.7);
+  --card-border: rgba(255, 255, 255, 0.14);
+  --text: #f4f7ff;
+  --muted: #a5b4cf;
+  --primary: #7c3aed;
+  --primary-2: #22c1ff;
+  --accent: #ff7e5f;
+  --success: #2dd4bf;
+  --shadow: rgba(15, 23, 42, 0.4);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, var(--bg-1), var(--bg-2) 52%, #2a1a52);
+  color: var(--text);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.page-shell {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 18px;
+  overflow: hidden;
+}
+
+.background-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(18px);
+  opacity: 0.45;
+}
+
+.orb-one {
+  width: 280px;
+  height: 280px;
+  background: rgba(124, 58, 237, 0.5);
+  top: 10%;
+  left: 8%;
+}
+
+.orb-two {
+  width: 320px;
+  height: 320px;
+  background: rgba(34, 193, 255, 0.4);
+  right: 6%;
+  top: 14%;
+}
+
+.orb-three {
+  width: 360px;
+  height: 360px;
+  background: rgba(255, 126, 95, 0.28);
+  bottom: -4%;
+  left: 40%;
+}
+
+.app-card {
+  position: relative;
+  width: min(760px, 100%);
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid var(--card-border);
+  border-radius: 28px;
+  box-shadow: 0 28px 80px var(--shadow);
+  backdrop-filter: blur(18px);
+  padding: 28px 26px 32px;
+  z-index: 1;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 2.5vw, 2.8rem);
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(45, 212, 191, 0.12);
+  border: 1px solid rgba(45, 212, 191, 0.4);
+  color: var(--success);
+  font-weight: 600;
+}
+
+.tab-row {
+  display: flex;
+  gap: 12px;
+  margin: 18px 0 24px;
+}
+
+.tab-button {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  padding: 12px 18px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.2s ease;
+  font-weight: 600;
+}
+
+.tab-button.active {
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  border-color: transparent;
+  box-shadow: 0 14px 30px rgba(124, 58, 237, 0.35);
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+.stepper {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 14px 14px;
+  color: var(--muted);
+}
+
+.step.is-active {
+  color: var(--text);
+  border-color: rgba(124, 58, 237, 0.45);
+  background: rgba(124, 58, 237, 0.08);
+}
+
+.step span {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: inherit;
+  font-weight: 700;
+}
+
+.step small {
+  font-size: 0.76rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.multi-step-form {
+  width: 100%;
+}
+
+.step-content {
+  display: none;
+}
+
+.step-content.active {
+  display: block;
+}
+
+label {
+  display: block;
+  color: var(--muted);
+  margin-bottom: 18px;
+  font-weight: 500;
+}
+
+input,
+select {
+  width: 100%;
+  margin-top: 8px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  outline: none;
+}
+
+input:focus,
+select:focus {
+  border-color: rgba(34, 193, 255, 0.8);
+  box-shadow: 0 0 0 3px rgba(34, 193, 255, 0.14);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
+.two-actions {
+  justify-content: space-between;
+}
+
+button.primary,
+button.secondary {
+  border: none;
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button.primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  color: white;
+  box-shadow: 0 12px 24px rgba(124, 58, 237, 0.28);
+}
+
+button.secondary {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+.permission-box,
+.summary-card,
+.result-box {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  padding: 20px 18px;
+}
+
+.permission-box h3 {
+  margin: 0 0 8px;
+}
+
+.permission-box p {
+  margin: 0 0 18px;
+  color: var(--muted);
+}
+
+.summary-card {
+  margin-bottom: 18px;
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.checkbox-row input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+
+.result-box {
+  text-align: center;
+  padding: 28px 20px;
+}
+
+.result-label {
+  margin: 0 0 10px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-size: 12px;
+}
+
+.result-box h2 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+}
+
+.currency-result small {
+  display: block;
+  margin-top: 11px;
+  color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  .app-card {
+    padding: 20px 16px 26px;
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .stepper {
+    grid-template-columns: 1fr;
+  }
+
+  .two-actions,
+  .actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .two-actions button,
+  .actions button {
+    width: 100%;
+  }
+}
