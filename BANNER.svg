@@ -1,0 +1,78 @@
+<svg width="1200" height="600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0b1020;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#1d1b42;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2a1a52;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="textGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#7c3aed;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#22c1ff;stop-opacity:1" />
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="1200" height="600" fill="url(#bgGradient)"/>
+  
+  <!-- Decorative Orbs -->
+  <circle cx="150" cy="100" r="120" fill="rgba(124, 58, 237, 0.3)" filter="url(#glow)"/>
+  <circle cx="1050" cy="150" r="140" fill="rgba(34, 193, 255, 0.25)" filter="url(#glow)"/>
+  <circle cx="600" cy="520" r="160" fill="rgba(255, 126, 95, 0.2)" filter="url(#glow)"/>
+  
+  <!-- Main Title -->
+  <text x="600" y="120" font-family="Poppins, Arial, sans-serif" font-size="72" font-weight="800" text-anchor="middle" fill="url(#textGradient)" letter-spacing="2">
+    DAILY CALCULATOR
+  </text>
+  
+  <!-- Subtitle -->
+  <text x="600" y="180" font-family="Poppins, Arial, sans-serif" font-size="32" text-anchor="middle" fill="#a5b4cf" font-weight="500">
+    Smart All-in-One Web App
+  </text>
+  
+  <!-- Feature Pills -->
+  <g>
+    <!-- Calculator -->
+    <rect x="80" y="250" width="240" height="100" rx="15" fill="rgba(124, 58, 237, 0.15)" stroke="rgba(124, 58, 237, 0.4)" stroke-width="2"/>
+    <text x="100" y="285" font-family="Poppins, Arial, sans-serif" font-size="28" fill="#f4f7ff" font-weight="700">🧮</text>
+    <text x="100" y="320" font-family="Poppins, Arial, sans-serif" font-size="18" fill="#f4f7ff" font-weight="600">Calculator</text>
+    <text x="100" y="345" font-family="Poppins, Arial, sans-serif" font-size="12" fill="#a5b4cf">Arithmetic ops</text>
+  </g>
+  
+  <!-- Currency -->
+  <g>
+    <rect x="480" y="250" width="240" height="100" rx="15" fill="rgba(34, 193, 255, 0.15)" stroke="rgba(34, 193, 255, 0.4)" stroke-width="2"/>
+    <text x="500" y="285" font-family="Poppins, Arial, sans-serif" font-size="28" fill="#f4f7ff" font-weight="700">💱</text>
+    <text x="500" y="320" font-family="Poppins, Arial, sans-serif" font-size="18" fill="#f4f7ff" font-weight="600">Currency</text>
+    <text x="500" y="345" font-family="Poppins, Arial, sans-serif" font-size="12" fill="#a5b4cf">Live rates</text>
+  </g>
+  
+  <!-- Finance -->
+  <g>
+    <rect x="880" y="250" width="240" height="100" rx="15" fill="rgba(45, 212, 191, 0.15)" stroke="rgba(45, 212, 191, 0.4)" stroke-width="2"/>
+    <text x="900" y="285" font-family="Poppins, Arial, sans-serif" font-size="28" fill="#f4f7ff" font-weight="700">💰</text>
+    <text x="900" y="320" font-family="Poppins, Arial, sans-serif" font-size="18" fill="#f4f7ff" font-weight="600">Finance</text>
+    <text x="900" y="345" font-family="Poppins, Arial, sans-serif" font-size="12" fill="#a5b4cf">GST & EMI</text>
+  </g>
+  
+  <!-- Stats Row -->
+  <g>
+    <text x="200" y="430" font-family="Poppins, Arial, sans-serif" font-size="16" fill="#a5b4cf" font-weight="600">⚡ Fast & Instant</text>
+    <text x="200" y="470" font-family="Poppins, Arial, sans-serif" font-size="16" fill="#a5b4cf" font-weight="600">🎨 Premium UI Design</text>
+    
+    <text x="650" y="430" font-family="Poppins, Arial, sans-serif" font-size="16" fill="#a5b4cf" font-weight="600">🌍 40+ Currencies</text>
+    <text x="650" y="470" font-family="Poppins, Arial, sans-serif" font-size="16" fill="#a5b4cf" font-weight="600">📱 Fully Responsive</text>
+  </g>
+  
+  <!-- CTA Banner -->
+  <rect x="100" y="520" width="1000" height="70" rx="15" fill="rgba(124, 58, 237, 0.2)" stroke="url(#textGradient)" stroke-width="2"/>
+  <text x="600" y="570" font-family="Poppins, Arial, sans-serif" font-size="24" text-anchor="middle" fill="#22c1ff" font-weight="700">
+    🚀 Production-Ready • Open Source • GitHub: preetrajsingh740-source/raj26-
+  </text>
+</svg>

@@ -1,6 +1,10 @@
+![Daily Calculator Banner](BANNER.svg)
+
 # 🧮 Smart Daily Calculator
 
 > **Your all-in-one calculator for daily life** — Fast arithmetic, live currency conversion, GST calculations, and EMI planning in one beautiful, easy-to-use web app.
+
+**[🌐 Live Demo](#run-locally) | [📥 Installation](#-installation-guide) | [🚀 Quick Start](#option-1-install-using-python-windows-mac-linux) | [📊 GitHub Repo](https://github.com/preetrajsingh740-source/raj26-)**
 
 ---
 
