@@ -18,8 +18,9 @@
       <main class="app-card">
         <header class="topbar">
           <div>
-            <p class="eyebrow">Smart tools</p>
+            <p class="eyebrow">🎯 Smart tools</p>
             <h1>Daily Calculator</h1>
+            <p class="tagline">Your all-in-one calculator for everyday math, currency, and finance</p>
           </div>
 
           <div class="header-actions">
@@ -28,17 +29,29 @@
           </div>
         </header>
 
+        <section class="welcome-banner">
+          <div class="banner-content">
+            <h3>👋 Welcome!</h3>
+            <p>Pick a tool below to get started. Each tool is just <strong>3 simple steps</strong>:</p>
+            <ol class="banner-steps">
+              <li><strong>Enter</strong> your values</li>
+              <li><strong>Review</strong> and confirm</li>
+              <li><strong>Get</strong> instant results</li>
+            </ol>
+          </div>
+        </section>
+
         <section class="hero-strip">
           <div class="hero-stat">
-            <span>Fast</span>
+            <span>⚡ Fast</span>
             <strong>Instant</strong>
           </div>
           <div class="hero-stat">
-            <span>Tools</span>
+            <span>🛠️ Tools</span>
             <strong>3 in 1</strong>
           </div>
           <div class="hero-stat">
-            <span>Rates</span>
+            <span>💱 Rates</span>
             <strong>Live</strong>
           </div>
         </section>
@@ -64,12 +77,13 @@
               </div>
 
               <label>
-                Value 1
-                <input type="number" id="calc-num1" placeholder="Enter first number" step="any" required />
+                Value 1 🔢
+                <input type="number" id="calc-num1" placeholder="Enter first number (e.g., 100)" step="any" required />
+                <small class="hint">Type or use the keypad below</small>
               </label>
 
               <label>
-                Operation
+                Operation 📊
                 <select id="calc-operator">
                   <option value="+">Addition (+)</option>
                   <option value="-">Subtraction (-)</option>
@@ -77,11 +91,13 @@
                   <option value="/">Division (÷)</option>
                   <option value="%">Percentage (%)</option>
                 </select>
+                <small class="hint">Choose what to do with the numbers</small>
               </label>
 
               <label>
-                Value 2
-                <input type="number" id="calc-num2" placeholder="Enter second number" step="any" required />
+                Value 2 🔢
+                <input type="number" id="calc-num2" placeholder="Enter second number (e.g., 50)" step="any" required />
+                <small class="hint">Type or use the keypad below</small>
               </label>
 
               <div class="calculator-pad" aria-label="Calculator keypad">
@@ -158,12 +174,13 @@
           <form id="currency-form" class="multi-step-form">
             <div class="step-content active" data-step="1">
               <label>
-                Amount
-                <input type="number" id="currency-amount" placeholder="Enter amount" step="any" required />
+                Amount 💵
+                <input type="number" id="currency-amount" placeholder="Enter amount (e.g., 100)" step="any" required />
+                <small class="hint">How much money you want to convert</small>
               </label>
 
               <label>
-                From currency
+                From Currency 🔄
                 <select id="currency-from">
                   <option value="USD">USD - US Dollar</option>
                   <option value="EUR">EUR - Euro</option>
@@ -178,10 +195,11 @@
                   <option value="CNY">CNY - Chinese Yuan</option>
                   <option value="BDT">BDT - Bangladeshi Taka</option>
                 </select>
+                <small class="hint">Currency you have now</small>
               </label>
 
               <label>
-                To currency
+                To Currency 🌍
                 <select id="currency-to">
                   <option value="INR">INR - Indian Rupee</option>
                   <option value="USD">USD - US Dollar</option>
@@ -196,6 +214,7 @@
                   <option value="CNY">CNY - Chinese Yuan</option>
                   <option value="BDT">BDT - Bangladeshi Taka</option>
                 </select>
+                <small class="hint">Currency you want to convert to</small>
               </label>
 
               <div class="actions">
@@ -244,16 +263,19 @@
         <section class="tab-panel" id="finance-panel">
           <div class="finance-grid">
             <div class="finance-card">
-              <h3>GST Calculator</h3>
+              <h3>💰 GST Calculator</h3>
+              <p class="card-description">Calculate tax and total amount instantly</p>
               <form id="gst-form">
                 <label>
-                  Amount
-                  <input type="number" id="gst-amount" min="0" step="any" required />
+                  Base Amount 💵
+                  <input type="number" id="gst-amount" min="0" step="any" placeholder="e.g., 1000" required />
+                  <small class="hint">Price before tax</small>
                 </label>
 
                 <label>
-                  GST rate (%)
-                  <input type="number" id="gst-rate" min="0" step="any" required />
+                  GST Rate (%) 📊
+                  <input type="number" id="gst-rate" min="0" step="any" placeholder="e.g., 18" required />
+                  <small class="hint">Common rates: 5%, 12%, 18%, 28%</small>
                 </label>
 
                 <button type="submit" class="primary full-width">Calculate GST</button>
@@ -265,21 +287,25 @@
             </div>
 
             <div class="finance-card">
-              <h3>EMI Calculator</h3>
+              <h3>📈 EMI Calculator</h3>
+              <p class="card-description">Plan your monthly loan payments</p>
               <form id="emi-form">
                 <label>
-                  Loan amount
-                  <input type="number" id="loan-amount" min="0" step="any" required />
+                  Loan Amount 🏦
+                  <input type="number" id="loan-amount" min="0" step="any" placeholder="e.g., 100000" required />
+                  <small class="hint">Total amount you need to borrow</small>
                 </label>
 
                 <label>
-                  Annual rate (%)
-                  <input type="number" id="loan-rate" min="0" step="any" required />
+                  Annual Rate (%) 📊
+                  <input type="number" id="loan-rate" min="0" step="any" placeholder="e.g., 8" required />
+                  <small class="hint">Interest rate per year</small>
                 </label>
 
                 <label>
-                  Months
-                  <input type="number" id="loan-months" min="1" step="1" required />
+                  Duration (Months) ⏱️
+                  <input type="number" id="loan-months" min="1" step="1" placeholder="e.g., 60" required />
+                  <small class="hint">How many months to repay</small>
                 </label>
 
                 <button type="submit" class="primary full-width">Calculate EMI</button>

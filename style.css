@@ -138,6 +138,49 @@ h1 {
   font-size: clamp(2rem, 2.5vw, 2.8rem);
 }
 
+.tagline {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.welcome-banner {
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.12), rgba(34, 193, 255, 0.08));
+  border: 1px solid rgba(124, 58, 237, 0.25);
+  border-radius: 18px;
+  padding: 20px 22px;
+  margin-bottom: 20px;
+}
+
+.banner-content h3 {
+  margin: 0 0 10px;
+  font-size: 1.1rem;
+  color: var(--text);
+}
+
+.banner-content p {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.banner-steps {
+  margin: 0;
+  padding-left: 24px;
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+.banner-steps li {
+  margin-bottom: 6px;
+  color: var(--muted);
+}
+
+.banner-steps li strong {
+  color: var(--text);
+}
+
 .status-pill {
   display: inline-flex;
   align-items: center;
@@ -304,6 +347,24 @@ label {
   font-weight: 500;
 }
 
+label::after {
+  content: attr(data-hint);
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 400;
+  margin-top: 4px;
+  opacity: 0.7;
+}
+
+label small.hint {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 400;
+  margin-top: 6px;
+  opacity: 0.65;
+  color: var(--muted);
+}
+
 input,
 select {
   width: 100%;
@@ -314,6 +375,7 @@ select {
   background: var(--field-bg);
   color: var(--text);
   outline: none;
+  font-size: 1rem;
 }
 
 input:focus,
@@ -348,10 +410,24 @@ button.primary {
   box-shadow: 0 12px 24px rgba(124, 58, 237, 0.28);
 }
 
+button.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px rgba(124, 58, 237, 0.35);
+}
+
+button.primary:active {
+  transform: translateY(0);
+}
+
 button.secondary {
   background: rgba(255, 255, 255, 0.06);
   color: var(--text);
   border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+button.secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
 }
 
 button:hover {
@@ -463,6 +539,12 @@ button:hover {
   min-height: 100%;
 }
 
+.card-description {
+  margin: 6px 0 18px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
 .full-width {
   width: 100%;
 }
@@ -487,6 +569,10 @@ button:hover {
     align-items: flex-start;
   }
 
+  .topbar > div {
+    width: 100%;
+  }
+
   .header-actions {
     width: 100%;
     justify-content: space-between;
@@ -506,5 +592,31 @@ button:hover {
   .two-actions button,
   .actions button {
     width: 100%;
+  }
+
+  .calculator-pad {
+    gap: 8px;
+  }
+
+  .calc-key {
+    min-height: 48px;
+    font-size: 1rem;
+  }
+
+  label {
+    margin-bottom: 14px;
+  }
+
+  .welcome-banner {
+    padding: 16px 18px;
+  }
+
+  .banner-content h3 {
+    font-size: 1rem;
+  }
+
+  .banner-content p,
+  .banner-steps {
+    font-size: 0.85rem;
   }
 }
